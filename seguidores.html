@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro Instagram</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f5f5;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.form-panel{
+  background:#fff;
+  width:100%;
+  max-width:420px;
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.logo{
+  text-align:center;
+  margin-bottom:15px;
+}
+.logo img{
+  max-width:200px;
+  width:100%;
+}
+
+.subtitle{
+  text-align:center;
+  font-size:15px;
+  color:#ff2f92;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+label{
+  display:block;
+  font-size:14px;
+  font-weight:700;
+  color:#ff2f92;
+  margin-bottom:6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"]{
+  width:100%;
+  padding:12px;
+  margin-bottom:14px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  font-size:15px;
+}
+
+input:focus{
+  outline:none;
+  border-color:#ff7a00;
+  box-shadow:0 0 0 2px rgba(255,122,0,.2);
+}
+
+.check-area{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:14px;
+  font-size:14px;
+  color:#333;
+}
+
+.check-area input{
+  margin-top:3px;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:800;
+  color:#fff;
+  cursor:pointer;
+  background:linear-gradient(90deg,#ff2f92,#ff7a00);
+  transition:.3s;
+}
+
+button:active{
+  transform:scale(.97);
+}
+
+@media(max-width:360px){
+  .form-panel{padding:18px}
+  .subtitle{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="form-panel">
+  <div class="logo">
+    <img src="https://i.ibb.co/KzyQvm53/Captura-de-tela-2026-01-30-023846.png" alt="Logo">
+  </div>
+
+  <div class="subtitle">
+    Após o cadastro você receberá diretamente no seu Instagram<br>
+    <b>10 mil seguidores gratuitamente</b><br>
+    Cadastre-se agora
+  </div>
+
+  <form id="cadastroForm">
+    <!-- WEB3FORMS -->
+    <input type="hidden" name="access_key" value="6332c1be-705b-4f53-94b4-a38267e2cf2a">
+    <input type="hidden" name="subject" value="Novo cadastro - 10 mil seguidores">
+    <input type="hidden" name="from_name" value="Painel de Cadastro Instagram">
+
+    <label>Nome</label>
+    <input type="text" name="nome" required placeholder="Seu nome completo">
+
+    <label>E-mail</label>
+    <input type="email" name="email" required placeholder="seu@email.com">
+
+    <label>Telefone</label>
+    <input type="tel" name="telefone" required placeholder="(00) 00000-0000">
+
+    <div class="check-area">
+      <input type="checkbox" id="aceite" name="deseja_seguidores" value="Sim" required>
+      <label for="aceite" style="margin:0;font-weight:600;color:#333">
+        Desejo sim receber 10 mil seguidores grátis no Instagram
+      </label>
+    </div>
+
+    <label>Usuário do Instagram</label>
+    <input type="text" name="instagram" required placeholder="@seuusuario">
+
+    <button type="submit">FINALIZAR CADASTRO</button>
+  </form>
+</div>
+
+<script>
+document.getElementById("cadastroForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const form = e.target;
+  const data = new FormData(form);
+
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    body: data
+  })
+  .then(res => res.json())
+  .then(result => {
+    if(result.success){
+      window.location.href = "https://midiaviral.com/?gad_source=1&gad_campaignid=23496151809&gbraid=0AAAAADgJteqnfBGRvbgZ4SbWHZVjFG19f&gclid=Cj0KCQiAp-zLBhDkARIsABcYc6uG-OZTn_ORZwYTshMnw3oX-OPwWgEQnCw0fIlPOHvDsT4A0c4PPZAaAnHJEALw_wcB";
+    }else{
+      alert("Erro ao enviar o cadastro. Tente novamente.");
+    }
+  })
+  .catch(() => alert("Erro de conexão."));
+});
+</script>
+
+</body>
+</html>
